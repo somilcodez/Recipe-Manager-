@@ -2,7 +2,7 @@ const jwt = require("jsonwebtoken");
 const HttpStatuscode = require("./httpStatusCode");
 const showFlashMessages = require("./messageUtils");
 
-const isTokenPresent = (req, redirectUrl) => {
+const isTokenPresent = (req, res, redirectUrl) => {
     const token = req.cookies.authToken || req.header("Authorization")?.replace("Bearer ", "");
     if (!token) {
         return showFlashMessages({

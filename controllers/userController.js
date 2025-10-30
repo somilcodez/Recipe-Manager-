@@ -329,7 +329,7 @@ const addCategory = async (req, res) => {
             image: imagePath,
         });
 
-        const token = isTokenPresent(req, "/users/add-category");
+        const token = isTokenPresent(req, res, "/users/add-category");
         const decodedToken = jwt.verify(token, process.env.JWT_SECRET);
         const userId = decodedToken.userId;
 
@@ -377,7 +377,7 @@ const getEditCategory = async (req, res) => {
             });
         }
 
-        const token = isTokenPresent(req, "/categories");
+        const token = isTokenPresent(req, res, "/categories");
         const decodedToken = jwt.verify(token, process.env.JWT_SECRET);
         const userId = decodedToken.userId;
 
@@ -541,7 +541,7 @@ const addRecipe = async (req, res) => {
 
         const imagePath = req.file.filename;
 
-        const token = isTokenPresent(req, "/users/add-recipe");
+        const token = isTokenPresent(req, res, "/users/add-recipe");
         const decodedToken = jwt.verify(token, process.env.JWT_SECRET);
         const userId = decodedToken.userId;
 
@@ -607,7 +607,7 @@ const getEditRecipe = async (req, res) => {
         recipe.ingredients = recipe.ingredients.join("\n");
         recipe.steps = recipe.steps.join("\n");           
 
-        const token = isTokenPresent(req, "/recipes");
+        const token = isTokenPresent(req, res, "/recipes");
         const decodedToken = jwt.verify(token, process.env.JWT_SECRET);
         const userId = decodedToken.userId;
 
